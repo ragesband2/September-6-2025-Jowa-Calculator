@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jowa Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+            cursor: pointer;
+        }
+
+        .clickable-row {
+            transition: all 0.3s ease;
+        }
+
+        .clickable-row:hover {
+            transform: scale(1.02);
+        }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 80%;
+            max-height: 80%;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { 
+                filter: hue-rotate(0deg) saturate(1); 
+                box-shadow: 0 0 10px #fff;
+            }
+            to { 
+                filter: hue-rotate(360deg) saturate(2); 
+                box-shadow: 0 0 20px #ff6b6b;
+            }
+        }
+
+        .color-transition {
+            transition: color 2s ease-in-out;
+        }
+
+        .speech-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .speech-btn:hover {
+            background-color: #219150;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Jowa Calculator</h1>
+        
+        <div class="table-container">
+            <table id="jowaTable">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Value</th>
+                        <th>Description</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="clickable-row" data-category="third-party">
+                        <td>Third Party</td>
+                        <td>3 jowa</td>
+                        <td>Relationship involving three people</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="third-wheel">
+                        <td>Third Wheel</td>
+                        <td>3 jowa</td>
+                        <td>Person who feels excluded in a group</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="polygamy">
+                        <td>Polygamy</td>
+                        <td>1 jowa</td>
+                        <td>Marriage with multiple partners</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="concubinage">
+                        <td>Concubinage</td>
+                        <td>1 jowa</td>
+                        <td>Informal relationship status</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="rebound">
+                        <td>Rebound</td>
+                        <td>1 jowa</td>
+                        <td>Relationship after breakup</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="total-initial">
+                        <td>Total Initial</td>
+                        <td>9 jowa</td>
+                        <td>Sum of basic relationship types</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="new-year-new-ex">
+                        <td>New Year New Ex</td>
+                        <td>365 jowa</td>
+                        <td>New relationship each year</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="ex-vs-bago">
+                        <td>Ex vs Bago</td>
+                        <td>1 jowa</td>
+                        <td>Comparison between ex and new partner</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="leap-year">
+                        <td>Leap Year Total</td>
+                        <td>366 jowa</td>
+                        <td>366 days in leap year</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="grand-total">
+                        <td>Grand Total</td>
+                        <td>375 jowa</td>
+                        <td>Initial + Leap Year totals</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="subtractions">
+                        <td>Subtractions</td>
+                        <td>-7 jowa</td>
+                        <td>Various negative factors</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="year-itch">
+                        <td>Year Itch Total</td>
+                        <td>2,555 exes</td>
+                        <td>People unable to move on</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="move-on-period">
+                        <td>Move On Period</td>
+                        <td>90 jowa</td>
+                        <td>3-month rule period</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="adjusted-total">
+                        <td>Adjusted Total</td>
+                        <td>2,090 jowa</td>
+                        <td>After accounting for moves on</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="decade-calculation">
+                        <td>Decade Calculation</td>
+                        <td>20,900 jowa</td>
+                        <td>10 years of polygamy impact</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="third-party-move-on">
+                        <td>Third Party Move On</td>
+                        <td>266,450 jowa</td>
+                        <td>Impact over 10 years</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="age-calculations">
+                        <td>Age Calculations</td>
+                        <td>Varying values</td>
+                        <td>Daily jowas by age</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                    <tr class="clickable-row" data-category="final-total">
+                        <td>Final Total</td>
+                        <td>~175,200 jowa</td>
+                        <td>Approximate lifetime total</td>
+                        <td><button class="speech-btn">Speak</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>Click any row to see related images and hear descriptions!</p>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // Speech Synthesis Setup
+        const synth = window.speechSynthesis;
+
+        // Table Data with Images
+        const imageData = {
+            'third-party': {
+                src: 'https://picsum.photos/seed/thirdparty/400/300.jpg',
+                alt: 'Three people in a relationship dynamic'
+            },
+            'third-wheel': {
+                src: 'https://picsum.photos/seed/thirdwheel/400/300.jpg',
+                alt: 'Person feeling excluded in a social setting'
+            },
+            'polygamy': {
+                src: 'https://picsum.photos/seed/polygamy/400/300.jpg',
+                alt: 'Multiple partners in a relationship'
+            },
+            'concubinage': {
+                src: 'https://picsum.photos/seed/concubinage/400/300.jpg',
+                alt: 'Informal relationship arrangement'
+            },
+            'rebound': {
+                src: 'https://picsum.photos/seed/rebound/400/300.jpg',
+                alt: 'New relationship after breakup'
+            },
+            'total-initial': {
+                src: 'https://picsum.photos/seed/initialtotal/400/300.jpg',
+                alt: 'Summary of initial relationship types'
+            },
+            'new-year-new-ex': {
+                src: 'https://picsum.photos/seed/newyearnewex/400/300.jpg',
+                alt: 'New Year celebration with new partner'
+            },
+            'ex-vs-bago': {
+                src: 'https://picsum.photos/seed/exvsbago/400/300.jpg',
+                alt: 'Comparison between past and present relationships'
+            },
+            'leap-year': {
+                src: 'https://picsum.photos/seed/leapyear/400/300.jpg',
+                alt: 'Calendar showing February 29th'
+            },
+            'grand-total': {
+                src: 'https://picsum.photos/seed/grandtotal/400/300.jpg',
+                alt: 'Summary calculation display'
+            },
+            'subtractions': {
+                src: 'https://picsum.photos/seed/subtractions/400/300.jpg',
+                alt: 'Negative factors affecting relationships'
+            },
+            'year-itch': {
+                src: 'https://picsum.photos/seed/yearitch/400/300.jpg',
+                alt: 'People struggling to move on from past relationships'
+            },
+            'move-on-period': {
+                src: 'https://picsum.photos/seed/moveonperiod/400/300.jpg',
+                alt: '3-month rule concept visualization'
+            },
+            'adjusted-total': {
+                src: 'https://picsum.photos/seed/adjustedtotal/400/300.jpg',
+                alt: 'Final adjusted calculation result'
+            },
+            'decade-calculation': {
+                src: 'https://picsum.photos/seed/decadecalculation/400/300.jpg',
+                alt: 'Long-term relationship impact over 10 years'
+            },
+            'third-party-move-on': {
+                src: 'https://picsum.photos/seed/thirdpartymoveon/400/300.jpg',
+                alt: 'Cumulative effect of third-party situations'
+            },
+            'age-calculations': {
+                src: 'https://picsum.photos/seed/agecalculations/400/300.jpg',
+                alt: 'Age-based relationship statistics chart'
+            },
+            'final-total': {
+                src: 'https://picsum.photos/seed/finaltotal/400/300.jpg',
+                alt: 'Lifetime relationship summary'
+            }
+        };
+
+        // Audio Descriptions
+        const audioDescriptions = {
+            'third-party': 'Third party refers to a relationship involving three people.',
+            'third-wheel': 'Third wheel describes someone who feels excluded in a social situation.',
+            'polygamy': 'Polygamy is a marital practice where one person has multiple spouses.',
+            'concubinage': 'Concubinage refers to an informal relationship status.',
+            'rebound': 'A rebound relationship occurs shortly after a breakup.',
+            'total-initial': 'This represents the sum of basic relationship types.',
+            'new-year-new-ex': 'Starting fresh with a new partner each year.',
+            'ex-vs-bago': 'Comparing experiences between an ex-partner and a new one.',
+            'leap-year': 'Accounting for leap years which have 366 days.',
+            'grand-total': 'The combined total of initial relationships plus yearly calculations.',
+            'subtractions': 'Various negative factors affecting relationship counts.',
+            'year-itch': 'People who cannot move on from past relationships.',
+            'move-on-period': 'The three-month rule for moving on after a breakup.',
+            'adjusted-total': 'Total after accounting for people who successfully moved on.',
+            'decade-calculation': 'The impact of polygamous relationships over ten years.',
+            'third-party-move-on': 'The cumulative effect of third-party situations over time.',
+            'age-calculations': 'Daily relationship calculations based on age.',
+            'final-total': 'The approximate total number of relationships over a lifetime.'
+        };
+
+        // Modal functionality
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeBtn = document.querySelector('.close');
+
+        function openModal(category) {
+            if (imageData[category]) {
+                modalImg.src = imageData[category].src;
+                modalImg.alt = imageData[category].alt;
+                modal.style.display = 'flex';
+                
+                // Apply glow effect
+                modalImg.classList.add('glow-effect');
+                
+                // Start color transition
+                setTimeout(() => {
+                    modalImg.classList.add('color-transition');
+                }, 100);
+            }
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            modalImg.classList.remove('glow-effect', 'color-transition');
+        }
+
+        // Event listeners for rows
+        document.querySelectorAll('.clickable-row').forEach(row => {
+            row.addEventListener('click', () => {
+                const category = row.getAttribute('data-category');
+                openModal(category);
+                
+                // Speak description
+                speakDescription(audioDescriptions[category]);
+            });
+        });
+
+        // Close modal when clicking X or outside
+        closeBtn.onclick = closeModal;
+        window.onclick = (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+
+        // Speech function
+        function speakDescription(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            synth.speak(utterance);
+        }
+
+        // Speech button functionality
+        document.querySelectorAll('.speech-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent row click
+                
+                const row = btn.closest('.clickable-row');
+                const category = row.getAttribute('data-category');
+                speakDescription(audioDescriptions[category]);
+            });
+        });
+
+        // Initialize with a welcome message
+        window.onload = () => {
+            speakDescription('Welcome to the Jowa Calculator! Click on any row to explore relationship dynamics.');
+        };
+    </script>
+</body>
+</html>
